@@ -1,0 +1,5 @@
+*.gz
+*.br
+.publish-xshell.exe
+xshell.exe
+.DS_Store

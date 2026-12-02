@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XShell · 远程 PWA 的 Windows 宿主</title>
+<meta name="description" content="XShell 是专注远程 PWA 的 Windows 宿主：安装即注册、权限有上限、每次开窗重签会话、卸载零残留。托盘启动，随开随用。">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="canonical" href="https://xshell.xiaochengxu.dev/">
+<link rel="icon" href="./assets/xshell-256.png" sizes="256x256">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xshell.xiaochengxu.dev/">
+<meta property="og:title" content="XShell · 远程 PWA 的 Windows 宿主">
+<meta property="og:description" content="安装即注册、权限有上限、卸载零残留。">
+<meta property="og:image" content="https://xshell.xiaochengxu.dev/assets/xshell-512.png">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./">
+      <img src="./assets/xshell-256.png" alt="">
+      <span>X<b>Shell</b></span>
+    </a>
+    <nav class="nav">
+      <a href="https://www.xiaochengxu.dev/">应用中心</a>
+      <a href="https://github.com/xiaochengxu-dev/XShell" rel="noopener">GitHub</a>
+      <a href="https://www.xiaochengxu.dev/#apps">应用</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Windows 桌面宿主 <span class="pill" id="version-pill">v0.4.0</span></p>
+    <h1>远程 PWA 的<br><span class="grad">托盘宿主。</span></h1>
+    <p class="lede">XShell 不打包、不签名代码，只做四件事：<b>安装、授权、会话、卸载</b>。应用是远程 PWA，壳负责注册、按需清理数据、每次开窗重签 token。</p>
+    <div class="cta">
+      <a class="btn primary" href="./xshell.exe" download>安装最新版</a>
+      <a class="btn ghost" href="https://www.xiaochengxu.dev/">浏览应用</a>
+    </div>
+    <div class="meta">
+      <span>版本 <code id="m-version">0.4.0</code></span>
+      <span>大小 <code id="m-size">—</code></span>
+      <span>SHA256 <code id="m-sha">—</code></span>
+      <button class="btn ghost" id="copy-sha" style="min-height:30px;padding:0 10px;font-size:12px">复制校验值</button>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>它是什么</h2>
+    <p class="muted">把 iOS / Android 式的应用治理搬到 Windows：应用只是远程 PWA，没有本地包，没有注册表垃圾。</p>
+    <div class="features">
+      <div class="feat"><div class="ico">01</div><b>安装 = 注册</b><p>只认 URL 加载的远程 PWA，没有本地包、没有安装向导。</p></div>
+      <div class="feat"><div class="ico">02</div><b>权限有上限</b><p>manifest 声明是上限，用户批准不能越界；撤销实时生效。</p></div>
+      <div class="feat"><div class="ico">03</div><b>会话每次重签</b><p>token 只回答「你是谁」，不携带权限；关窗即失效。</p></div>
+      <div class="feat"><div class="ico">04</div><b>卸载零残留</b><p>吊销会话、清 WebView2 分区、删私有目录与注册表记录。</p></div>
+      <div class="feat"><div class="ico">05</div><b>托盘与浮层</b><p>托盘面板启动；桌面歌词、迷你播放器等浮层窗口按需创建。</p></div>
+      <div class="feat"><div class="ico">06</div><b>本地扩展</b><p>插件服务由壳分配端口、用户确认后启动，逻辑地址固定。</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>怎么装</h2>
+    <ol class="steps">
+      <li><b>下载</b><p>运行 xshell.exe，首次选择数据目录。</p></li>
+      <li><b>常驻</b><p>壳在托盘；左键打开面板，可设开机自启。</p></li>
+      <li><b>装应用</b><p>在「小程应用中心」复制安装地址，壳面板粘贴。</p></li>
+      <li><b>授权</b><p>逐项批准权限；卸载时一并回收。</p></li>
+    </ol>
+    <div class="note">
+      <b>系统要求</b>：Windows 10 1809+ / Windows 11，WebView2 Runtime（Win11 自带；Win10 可能需安装）。<br>
+      没有历史版本，也不提供版本选择：<b>永远安装当前最新版</b>。应用同理，装的是线上最新版。
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 XShell · xiaochengxu.dev</span>
+    <span><a href="https://www.xiaochengxu.dev/">小程应用中心</a> · <a href="https://github.com/xiaochengxu-dev/XShell">源码</a></span>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="./assets/site.js"></script>
+</body>
+</html>

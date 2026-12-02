@@ -1,0 +1,11 @@
+﻿{
+    "url":  "https://xshell.xiaochengxu.dev/xshell.exe",
+    "minWindows":  "Windows 10 1809+",
+    "webview2":  true,
+    "releasedAt":  "2026-12-02T13:12:07Z",
+    "version":  "0.4.0",
+    "builtAt":  "2026-12-02T13:12:07Z",
+    "sha256":  "b6f43bd70627c11046e8f24b75d9c90303a384b873fd8ee29e3c5b5d90c100ee",
+    "size":  3889152,
+    "file":  "/xshell.exe"
+}
