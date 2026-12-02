@@ -1,7 +1,7 @@
 param(
   [string]$Exe = (Join-Path $PSScriptRoot '..\..\xshell\target\release\xshell.exe'),
   [string]$HkHost = 'root@190.92.241.251',
-  [string]$HkKey  = "$env:USERPROFILE\.ssh\autional_hk",
+  [string]$HkKey  = 'D:\xiaozhai.dev\qcloud\autional-hk\autional.pem',
   [string]$HkBin  = '/srv/sites/xiaochengxu/xshell/bin/xshell.exe',
   [switch]$NoUpload,
   [switch]$NoCommit
