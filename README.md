@@ -37,3 +37,6 @@ pwsh tools/publish-xshell.ps1 -Exe ..\xshell\target\release\xshell.exe
 5. 提交 `latest.json`（push 后由 CI 发布站点）。
 
 不保留旧版本；回滚只在服务器内部做备份，不对外暴露。
+
+> վ����������� webhook.xiaochengxu.dev ��������������ʷ�汾��
+
