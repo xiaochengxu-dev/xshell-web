@@ -40,3 +40,6 @@ pwsh tools/publish-xshell.ps1 -Exe ..\xshell\target\release\xshell.exe
 
 > 站点与二进制由 webhook.xiaochengxu.dev 发布；不保留历史版本。
 
+
+> 重新触发一次（上一次被 webhook 自更新重启打断）。
+
