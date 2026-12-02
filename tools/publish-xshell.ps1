@@ -33,7 +33,7 @@ $latest = [ordered]@{
   minWindows = 'Windows 10 1809+'
   webview2  = $true
 }
-$latest | ConvertTo-Json | Set-Content (Join-Path $site 'latest.json') -Encoding utf8
+[IO.File]::WriteAllText((Join-Path $site 'latest.json'), (($latest | ConvertTo-Json) + "`n"), (New-Object System.Text.UTF8Encoding($false)))
 
 Write-Host "version=$version commit=$commit size=$size"
 Write-Host "sha256=$sha"
