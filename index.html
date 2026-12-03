@@ -7,26 +7,37 @@
 <meta name="description" content="XShell 是专注远程 PWA 的 Windows 宿主：安装即注册、权限有上限、每次开窗重签会话、卸载零残留。托盘启动，随开随用。">
 <meta name="theme-color" content="#0B0C0E">
 <link rel="canonical" href="https://xshell.xiaochengxu.dev/">
-<link rel="icon" href="./assets/xshell-256.png" sizes="256x256">
+<link rel="icon" href="./assets/icon.png" sizes="192x192">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://xshell.xiaochengxu.dev/">
 <meta property="og:title" content="XShell · 远程 PWA 的 Windows 宿主">
 <meta property="og:description" content="安装即注册、权限有上限、卸载零残留。">
 <meta property="og:image" content="https://xshell.xiaochengxu.dev/assets/xshell-512.png">
 <link rel="stylesheet" href="./assets/site.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("xcx-theme");
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="./">
-      <img src="./assets/xshell-256.png" alt="" width="30" height="30">
-      <span>X<b>Shell</b></span>
+    <a class="brand" href="./" aria-label="小程 XShell">
+      <img src="./assets/icon.png" alt="" width="28" height="28">
+      <span>小程 <b>XShell</b></span>
     </a>
-    <nav class="nav">
-      <a href="https://www.xiaochengxu.dev/">应用中心</a>
-      <a href="https://plugins.xiaochengxu.dev/">插件</a>
-      <a href="https://github.com/xiaochengxu-dev/XShell" rel="noopener">GitHub</a>
-    </nav>
+    <div class="header-actions">
+      <nav class="nav">
+        <a href="https://www.xiaochengxu.dev/">应用中心</a>
+        <a href="https://plugins.xiaochengxu.dev/">插件</a>
+        <a href="https://github.com/xiaochengxu-dev/XShell" rel="noopener">GitHub</a>
+      </nav>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换明暗主题">◐</button>
+    </div>
   </div>
 </header>
 
@@ -43,7 +54,7 @@
       <span>版本 <code id="m-version">—</code></span>
       <span>大小 <code id="m-size">—</code></span>
       <span>SHA256 <code id="m-sha">—</code></span>
-      <button class="btn ghost" id="copy-sha" style="min-height:30px;padding:0 10px;font-size:12px">复制校验值</button>
+      <button class="btn ghost" id="copy-sha">复制校验值</button>
     </div>
     <details class="changelog" id="changelog" hidden>
       <summary>本次更新内容</summary>
@@ -68,10 +79,10 @@
   <section class="section wrap">
     <h2>怎么装</h2>
     <ol class="steps">
-      <li><b>下载</b><p>运行 xshell.exe，首次选择数据目录。</p></li>
-      <li><b>常驻</b><p>壳在托盘；左键打开面板，可设开机自启。</p></li>
-      <li><b>装应用</b><p>在「小程应用中心」复制安装地址，壳面板粘贴。</p></li>
-      <li><b>授权</b><p>逐项批准权限；卸载时一并回收。</p></li>
+      <li><span>01</span><div><b>下载</b><p>运行 xshell.exe，首次选择数据目录。</p></div></li>
+      <li><span>02</span><div><b>常驻</b><p>壳在托盘；左键打开面板，可设开机自启。</p></div></li>
+      <li><span>03</span><div><b>装应用</b><p>在「小程应用中心」复制安装地址，壳面板粘贴。</p></div></li>
+      <li><span>04</span><div><b>授权</b><p>逐项批准权限；卸载时一并回收。</p></div></li>
     </ol>
     <div class="note">
       <b>系统要求</b>：Windows 10 1809+ / Windows 11，WebView2 Runtime（Win11 自带；Win10 可能需安装）。<br>
@@ -83,7 +94,12 @@
 <footer class="foot">
   <div class="wrap foot-inner">
     <span>© 2026 XShell · xiaochengxu.dev</span>
-    <span><a href="https://www.xiaochengxu.dev/">小程应用中心</a> · <a href="https://github.com/xiaochengxu-dev/XShell">源码</a> · <a href="https://www.xiaochengxu.dev/licensing/">MIT</a> · <a href="https://www.xiaochengxu.dev/terms/">用户协议</a></span>
+    <span class="foot-links">
+      <a href="https://www.xiaochengxu.dev/">小程应用中心</a>
+      <a href="https://github.com/xiaochengxu-dev/XShell" rel="noopener">源码</a>
+      <a href="https://www.xiaochengxu.dev/licensing/">MIT</a>
+      <a href="https://www.xiaochengxu.dev/terms/">用户协议</a>
+    </span>
   </div>
 </footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>

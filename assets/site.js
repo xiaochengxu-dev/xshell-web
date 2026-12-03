@@ -38,4 +38,21 @@
   }).catch(function () {
     document.getElementById("m-sha").textContent = "未发布";
   });
+
+  /* ---------------- 主题（与 www / plugins 同一套） ---------------- */
+  var themeBtn = document.getElementById("theme-toggle");
+  function currentTheme() {
+    return document.documentElement.dataset.theme || "dark";
+  }
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem("xcx-theme", t); } catch (e) {}
+    if (themeBtn) themeBtn.title = t === "light" ? "切换到深色" : "切换到浅色";
+  }
+  applyTheme(currentTheme());
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      applyTheme(currentTheme() === "light" ? "dark" : "light");
+    });
+  }
 })();
