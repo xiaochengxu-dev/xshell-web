@@ -13,16 +13,18 @@ tools/hk/           香港服务器上的同步脚本与 systemd unit
 robots.txt / sitemap.xml
 ```
 
-## 二进制放哪
+## 二进制放哪（版本化 + 302）
 
-二进制**不入库**。放在香港：
+二进制**不入库**，每个版本一个**不可变**文件：
 
 ```
-/srv/sites/xiaochengxu/xshell/bin/xshell.exe      ← 由同步脚本从 Release 资产原子替换
-/srv/sites/xiaochengxu/xshell/live/latest.json    ← 同步脚本写出的版本信息
+/srv/sites/xiaochengxu/xshell/dl/xshell-0.4.1.exe   ← 一次写入，之后永不改动
+/srv/sites/xiaochengxu/xshell/live/redirect.conf    ← /xshell.exe → 302 → /dl/xshell-<version>.exe
+/srv/sites/xiaochengxu/xshell/live/latest.json      ← 版本 / 大小 / sha256 / 下载地址 / 更新日志
 ```
 
-nginx：`/xshell.exe` alias 到 `bin/`；`/latest.json` 指向 `live/latest.json`（站点部署不会把它覆盖回旧版本）。
+好处：下载中的连接不会被换版本影响、断点续传安全、`/dl/` 可给一年 `immutable` 缓存；
+`/xshell.exe` 的 302 带 `no-store`，永远指向当前版本。nginx 改动见文末「一次性改动记录」。
 
 ## 发布最新版（自动，无需每次手动跑）
 
@@ -52,7 +54,7 @@ systemctl start xshell-sync.service             # 立刻同步一次
 journalctl -u xshell-sync.service -n 30         # 最近的日志
 ```
 
-手动兜底（不想等 15 分钟、或服务器同步不可用时）：
+手动兜底（不等 webhook / timer，或排查时）：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish-xshell.ps1                  # 取 GitHub latest release，校验后上传并更新 latest.json
@@ -64,5 +66,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish-xshell.ps1 -Re
 
 - `latest.json` 从「站点仓库里的静态文件」改为「服务器 `live/` 下的生成文件」：
   `/srv/sites/xiaochengxu/nginx.conf` 的 `location = /latest.json` 指向 `live/`，
-  备份为 `nginx.conf.bak-20261203-live-latest`；改完在 `xiaochengxu-static` 容器里 `nginx -t` + `-s reload`。
+  备份 `nginx.conf.bak-20261203-live-latest`。
+- `/xshell.exe` 从「alias 到 bin 文件」改为「`include live/redirect.conf` + 302 到 `/dl/`」，
+  并新增 `/dl/` 静态段（一年 immutable）；备份 `nginx.conf.bak-20261203-versioned-dl`。
+  两次改动都在 `xiaochengxu-static` 容器里 `nginx -t` 通过后 reload。
+- 页面新增「本次更新内容」折叠块：`latest.json.notes`（Release body 截断 4000 字）+ `notesUrl`。
 - 站点静态文件由 webhook.xiaochengxu.dev 部署（push → 边缘 nginx → 静态容器），不保留历史版本。

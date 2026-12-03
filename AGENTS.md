@@ -35,10 +35,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish-xshell.ps1 -Re
 
 ## 坑
 
-- **二进制不入仓**：exe 放在香港 `/srv/sites/xiaochengxu/xshell/bin/xshell.exe`，由同步脚本维护；
-  站点发布不覆盖它，仓库里也不放 exe。
+- **二进制不入仓，且按版本不可变**：`/srv/sites/xiaochengxu/xshell/dl/xshell-<version>.exe`；
+  `/xshell.exe` 由 `live/redirect.conf` 302 过去（`no-store`），`/dl/` 给一年 `immutable`；仓库里不放 exe。
 - **没有历史版本**：`/xshell.exe` 永远是最新构建，回滚只能在服务器内部做备份。不要在前端假装有版本列表。
 - **页面版本号别写死**：`index.html` 里的 `v—` 是 JS 没跑起来时的占位，真值来自 `latest.json`。
 - 版本号源头在 `xshell/Cargo.toml`，这里只是展示，不要在本仓改版本号。
+- **更新日志**来自 GitHub Release 的 body：同步脚本截断 4000 字写进 `latest.json.notes`，页面用
+  「本次更新内容」折叠块展示；`notesUrl` 指向完整发布页。别在前端另写一份。
 - 服务器侧改动要留备份：`/srv/sites/xiaochengxu/nginx.conf` 改过 `/latest.json` 的 location
   （备份 `nginx.conf.bak-20261203-live-latest`），改完必须 `docker exec xiaochengxu-static nginx -t` 再 reload。

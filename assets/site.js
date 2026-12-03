@@ -19,6 +19,16 @@
     document.getElementById("m-version").textContent = m.version;
     document.getElementById("m-size").textContent = fmt(m.size);
     document.getElementById("m-sha").textContent = (m.sha256 || "").slice(0, 16) + "…";
+    var box = document.getElementById("changelog");
+    var notesEl = document.getElementById("changelog-body");
+    if (box && notesEl && m.notes) {
+      notesEl.textContent = m.notes;
+      box.hidden = false;
+      if (m.notesUrl) {
+        document.getElementById("changelog-url").href = m.notesUrl;
+        document.getElementById("changelog-link").hidden = false;
+      }
+    }
     document.getElementById("copy-sha").addEventListener("click", function () {
       var text = m.sha256 || "";
       (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(text) : Promise.reject())
