@@ -44,8 +44,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish-xshell.ps1 -Re
   「本次更新内容」折叠块展示；`notesUrl` 指向完整发布页。别在前端另写一份。
 - 服务器侧改动要留备份：`/srv/sites/xiaochengxu/nginx.conf` 改过 `/latest.json` 的 location
   （备份 `nginx.conf.bak-20261203-live-latest`），改完必须 `docker exec xiaochengxu-static nginx -t` 再 reload。
-- **样式与 www / plugins 是同一套设计 token，但三仓各存一份 `assets/site.css`（没有共享文件）**：
-  容器宽度（1120）、`--radius` / `--shadow`、hero 间距、明暗主题（`xcx-theme` + `.theme-btn` + head 内联脚本）、
-  页脚粘底（`body` flex + `.foot{margin-top:auto}`）这五处一改就要三站一起改，否则又分叉成「像另做的站」。
-  2026-12-03 已把本仓对齐到 www：差异只剩 XShell 自己的品牌标（蓝 `>_` vs 小程橙 `A|`）。
+- **外壳与 www / plugins 是同一套，但三仓各存一份 `assets/site.css`（没有共享文件）**：容器宽度（1120）、
+  `--radius` / `--shadow`、hero 间距、明暗主题（`xcx-theme` + `.theme-btn` + head 内联脚本）、页脚粘底、
+  顶栏条目（应用 / 插件 / XShell + GitHub 图标，当前页 `aria-current`）、页脚版权与链接——改任何一样都要
+  **三仓同一次一起改**。根仓 `node tools/webapp-audit.mjs` 的 WEB-05 会逐站比对 token / `.wrap` /
+  导航文案 / 页脚文案，只改一边就红。2026-12-03 已把本仓完全对齐 www：页头品牌也换成小程橙标 +「小程 XShell」。
 
