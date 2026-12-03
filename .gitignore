@@ -3,3 +3,5 @@
 .publish-xshell.exe
 xshell.exe
 .DS_Store
+__pycache__/
+*.pyc
