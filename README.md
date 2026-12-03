@@ -8,7 +8,7 @@ XShell 的产品页 + 唯一安装入口。**没有版本列表，没有历史�
 index.html          产品页
 latest.json         版本 / sha256 / 大小 / 下载地址（**服务器定时生成**；仓库里这份只是兜底）
 assets/             css / js / 图标
-tools/hk/           香港服务器上的同步脚本与 systemd unit
+tools/publish-xshell.ps1   手动兜底（触发香港同步并校验）
 404.html
 robots.txt / sitemap.xml
 ```
@@ -40,7 +40,7 @@ xshell 仓库打 tag → GitHub Release
 流水线 `projects/xshell-release.sh`）；它只发 `systemctl start xshell-sync.service` 并验证线上版本，
 **不搬二进制**——mf01 在境内，拉 github.com 的资产会超时。
 
-`tools/hk/xshell-sync-release.py`（服务器上位于 `/srv/sites/xiaochengxu/xshell/sync/`）：
+`ops/servers/hk/xshell/sync/xshell-sync-release.py`（服务器上位于 `/srv/sites/xiaochengxu/xshell/sync/`）：
 
 - tag 与本地 state 相同 → 直接退出（例行一次只花 1 次 GitHub API，不会触发限流）；
 - 哈希对不上 / 资产缺失 → 不动线上文件；

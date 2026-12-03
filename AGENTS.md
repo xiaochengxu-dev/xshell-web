@@ -10,7 +10,7 @@ xshell 仓库打 tag 之后，站点会自动跟上，两条路：
 - **秒级**：GitHub 的 `release` 事件 → `webhook.xiaochengxu.dev` → mf01 跑
   `webhook` 仓的 `projects/xshell-release.sh`，它只 `systemctl start xshell-sync.service`
   再验证线上版本（**不搬二进制**）。
-- **兜底**：香港 systemd timer 每 15 分钟自己跑 `tools/hk/xshell-sync-release.py`：
+- **兜底**：香港 systemd timer 每 15 分钟自己跑 `ops/servers/hk/xshell/sync/xshell-sync-release.py`：
 
 1. 拉 `releases/latest`，tag 与本地 state 相同就直接退出；
 2. 下载 `xshell.exe` + `SHA256SUMS.txt`，哈希对不上就不动线上文件；
