@@ -49,9 +49,9 @@ journalctl -u xshell-sync.service -n 30         # 最近的日志
 手动兜底（不想等 15 分钟、或服务器同步不可用时）：
 
 ```powershell
-pwsh tools/publish-xshell.ps1                  # 取 GitHub latest release，校验后上传并更新 latest.json
-pwsh tools/publish-xshell.ps1 -DryRun          # 只打印会写什么，不动线上
-pwsh tools/publish-xshell.ps1 -Release v0.4.1  # 指定某个 tag
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish-xshell.ps1                  # 取 GitHub latest release，校验后上传并更新 latest.json
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish-xshell.ps1 -DryRun          # 只打印会写什么，不动线上
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish-xshell.ps1 -Release v0.4.1  # 指定某个 tag
 ```
 
 ## 一次性改动记录（2026-12-03）
