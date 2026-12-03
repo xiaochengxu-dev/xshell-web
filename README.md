@@ -27,10 +27,16 @@ nginx：`/xshell.exe` alias 到 `bin/`；`/latest.json` 指向 `live/latest.json
 ## 发布最新版（自动，无需每次手动跑）
 
 ```
-xshell 仓库打 tag → GitHub Release → 香港服务器 systemd timer（每 15 分钟）
-  → 下载 Release 资产 + SHA256SUMS.txt → 校验哈希 → 原子替换 bin/xshell.exe
-  → 重写 live/latest.json → 页面上的版本 / 大小 / SHA256 与下载文件永远一致
+xshell 仓库打 tag → GitHub Release
+  ├─ 秒级：GitHub release 事件 → webhook.xiaochengxu.dev → mf01 触发下面的同步脚本
+  └─ 兜底：香港 systemd timer 每 15 分钟自己拉一次
+       → 下载 Release 资产 + SHA256SUMS.txt → 校验哈希 → 原子替换 bin/xshell.exe
+       → 重写 live/latest.json → 页面上的版本 / 大小 / SHA256 与下载文件永远一致
 ```
+
+触发方在 webhook 仓（`config/projects.json` 的 `xshell` 项目，`events: ["release"]`，
+流水线 `projects/xshell-release.sh`）；它只发 `systemctl start xshell-sync.service` 并验证线上版本，
+**不搬二进制**——mf01 在境内，拉 github.com 的资产会超时。
 
 `tools/hk/xshell-sync-release.py`（服务器上位于 `/srv/sites/xiaochengxu/xshell/sync/`）：
 
