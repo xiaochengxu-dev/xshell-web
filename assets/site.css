@@ -24,6 +24,9 @@ body{
 }
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
+/* 表单控件继承页面排版：<button> 默认回落到 Arial + line-height:normal，
+   不重置的话同一个 .btn 在 <a> / <button> 上字宽和字重会差一点点（实测同一串 GitHub：46.66px vs 45.39px） */
+button,input,select,textarea{font:inherit}
 code{font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
 .wrap{width:min(1120px,100% - 48px);margin-inline:auto}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -61,11 +64,18 @@ h1{margin:0;font-size:clamp(34px,5.2vw,58px);line-height:1.1;letter-spacing:-.02
 .lede{max-width:660px;margin:20px 0 0;color:var(--muted);font-size:17px}
 .lede b{color:var(--text);font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+/* 动作体系（四个动词，等级由语义定，不由页面定）：
+   安装 = primary，每屏最多一个；打开 / 详情 / 源码 = ghost；复制安装地址 = quiet（工具，不算动词）。
+   新标签外链（打开、源码）自动带 ↗，站内详情不带。 */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--line2);font-size:14px;font-weight:600;cursor:pointer;transition:.18s ease;background:transparent;color:var(--text)}
 .btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn[target="_blank"]::after{content:"↗";opacity:.72;font-size:.95em}
 .btn.primary{background:linear-gradient(180deg,#5A94FF,#3D7AF0);border-color:transparent;color:#fff;box-shadow:0 10px 26px rgba(79,140,255,.28)}
-.btn.ghost{background:rgba(255,255,255,.02)}
-.btn.ghost:hover{background:rgba(255,255,255,.06);border-color:#3A4150}
+.btn.ghost{background:rgba(255,255,255,.06)}
+.btn.ghost:hover{background:rgba(255,255,255,.1);border-color:#3A4150}
+.btn.quiet{border-color:transparent;background:transparent;color:var(--muted)}
+.btn.quiet:hover{color:var(--text);background:rgba(255,255,255,.06);transform:none}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:18px;font-size:12px;color:var(--faint)}
 .meta code{color:#AEB7C6}
 .meta .btn{min-height:30px;padding:0 10px;font-size:12px}
@@ -138,8 +148,9 @@ html[data-theme="light"] .feat{background:linear-gradient(180deg,rgba(0,0,0,.018
 html[data-theme="light"] .feat:hover{border-color:#B9C4D6}
 html[data-theme="light"] .feat .ico{background:rgba(47,111,228,.1);border-color:rgba(47,111,228,.3);color:#2F6FE4}
 html[data-theme="light"] .changelog a{color:#2F6FE4}
-html[data-theme="light"] .btn.ghost{background:rgba(0,0,0,.02)}
-html[data-theme="light"] .btn.ghost:hover{background:rgba(0,0,0,.05)}
+html[data-theme="light"] .btn.ghost{background:rgba(0,0,0,.05)}
+html[data-theme="light"] .btn.ghost:hover{background:rgba(0,0,0,.09);border-color:#C3CBDA}
+html[data-theme="light"] .btn.quiet:hover{background:rgba(0,0,0,.05)}
 html[data-theme="light"] .note{background:linear-gradient(100deg,rgba(47,111,228,.07),rgba(107,78,230,.05))}
 html[data-theme="light"] .steps li,html[data-theme="light"] .changelog{background:#fff}
 html[data-theme="light"] .theme-btn:hover{background:rgba(0,0,0,.05)}

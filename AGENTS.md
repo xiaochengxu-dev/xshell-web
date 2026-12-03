@@ -49,4 +49,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish-xshell.ps1 -Re
   顶栏条目（应用 / 插件 / XShell + GitHub 图标，当前页 `aria-current`）、页脚版权与链接——改任何一样都要
   **三仓同一次一起改**。根仓 `node tools/webapp-audit.mjs` 的 WEB-05 会逐站比对 token / `.wrap` /
   导航文案 / 页脚文案，只改一边就红。2026-12-03 已把本仓完全对齐 www：页头品牌也换成小程橙标 +「小程 XShell」。
+  按钮同理：四个动词的等级（`安装` = primary，`打开` / `详情` / `源码` = ghost）定义在三份 CSS 里，改等级要三仓同改。
 
