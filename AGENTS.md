@@ -1,0 +1,40 @@
+# AGENTS.md · XShell 站点
+
+> 打开本仓先读这一页。**公开仓库**：`git push main` = 发布页面到 <https://xshell.xiaochengxu.dev>
+> （流水线 `webhook/projects/xshell-web.sh`）。它是 XShell 的**唯一安装入口**。
+
+## 发版：不用手动跑任何东西
+
+xshell 仓库打 tag 之后，香港服务器上的 systemd timer 每 15 分钟自动把 **GitHub Release 的官方资产**
+同步过来（`tools/hk/xshell-sync-release.py`）：
+
+1. 拉 `releases/latest`，tag 与本地 state 相同就直接退出；
+2. 下载 `xshell.exe` + `SHA256SUMS.txt`，哈希对不上就不动线上文件；
+3. 原子替换 `/srv/sites/xiaochengxu/xshell/bin/xshell.exe`；
+4. 重写 `/srv/sites/xiaochengxu/xshell/live/latest.json`（nginx 的 `/latest.json` 指向它）。
+
+所以本仓的 `latest.json` **不再是线上数据源**，只是「nginx 配置丢了时的兜底」。
+
+手动兜底（不想等 15 分钟、或服务器同步坏了）：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish-xshell.ps1            # 取 GitHub latest release
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish-xshell.ps1 -DryRun    # 只看会写什么
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish-xshell.ps1 -Release v0.4.1
+```
+
+脚本会下载 Release 资产、与 `SHA256SUMS.txt` 对哈希、上传到香港、更新 `latest.json`、提交。
+推上去之后页面由流水线发布。
+
+平时只改页面 / 文案不需要跑门禁，但要知道发布第 2 步会校验：`index.html`、`latest.json`、
+`assets/site.css`、`assets/site.js` 存在，且 `latest.json` 有 `version/sha256/size/url`、`sha256` 是 64 位。
+
+## 坑
+
+- **二进制不入仓**：exe 放在香港 `/srv/sites/xiaochengxu/xshell/bin/xshell.exe`，由同步脚本维护；
+  站点发布不覆盖它，仓库里也不放 exe。
+- **没有历史版本**：`/xshell.exe` 永远是最新构建，回滚只能在服务器内部做备份。不要在前端假装有版本列表。
+- **页面版本号别写死**：`index.html` 里的 `v—` 是 JS 没跑起来时的占位，真值来自 `latest.json`。
+- 版本号源头在 `xshell/Cargo.toml`，这里只是展示，不要在本仓改版本号。
+- 服务器侧改动要留备份：`/srv/sites/xiaochengxu/nginx.conf` 改过 `/latest.json` 的 location
+  （备份 `nginx.conf.bak-20261203-live-latest`），改完必须 `docker exec xiaochengxu-static nginx -t` 再 reload。
