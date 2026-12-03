@@ -47,6 +47,8 @@
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
     try { localStorage.setItem("xcx-theme", t); } catch (e) {}
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t === "light" ? "#F4F6FA" : "#0B0C0E");
     if (themeBtn) themeBtn.title = t === "light" ? "切换到深色" : "切换到浅色";
   }
   applyTheme(currentTheme());

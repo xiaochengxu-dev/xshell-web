@@ -46,8 +46,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish-xshell.ps1 -Re
   （备份 `nginx.conf.bak-20261203-live-latest`），改完必须 `docker exec xiaochengxu-static nginx -t` 再 reload。
 - **外壳与 www / plugins 是同一套，但三仓各存一份 `assets/site.css`（没有共享文件）**：容器宽度（1120）、
   `--radius` / `--shadow`、hero 间距、明暗主题（`xcx-theme` + `.theme-btn` + head 内联脚本）、页脚粘底、
-  顶栏条目（应用 / 插件 / XShell + GitHub 图标，当前页 `aria-current`）、页脚版权与链接——改任何一样都要
-  **三仓同一次一起改**。根仓 `node tools/webapp-audit.mjs` 的 WEB-05 会逐站比对 token / `.wrap` /
-  导航文案 / 页脚文案，只改一边就红。2026-12-03 已把本仓完全对齐 www：页头品牌也换成小程橙标 +「小程 XShell」。
+  顶栏条目（应用 / 插件 / XShell + GitHub 图标，当前页 `aria-current`）、页脚版权与链接、窄屏（≤420px 折两行）
+  ——改任何一样都要 **三仓同一次一起改**。根仓 `node tools/webapp-audit.mjs` 的 WEB-05 会逐站比对暗/明两套
+  token、`.wrap`、`.hero` 间距、页脚粘底、导航/页脚文案，只改一边就红（抓不到 token 也判红）。
+  2026-12-03 已把本仓完全对齐 www：页头品牌也换成小程橙标 +「小程 XShell」。
   按钮同理：四个动词的等级（`安装` = primary，`打开` / `详情` / `源码` = ghost）定义在三份 CSS 里，改等级要三仓同改。
 
