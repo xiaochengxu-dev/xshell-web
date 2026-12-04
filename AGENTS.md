@@ -44,6 +44,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish-xshell.ps1 -Re
   「本次更新内容」折叠块展示；`notesUrl` 指向完整发布页。别在前端另写一份。
 - 服务器侧改动要留备份：`/srv/sites/xiaochengxu/nginx.conf` 改过 `/latest.json` 的 location
   （备份 `nginx.conf.bak-20261203-live-latest`），改完必须 `docker exec xiaochengxu-static nginx -t` 再 reload。
+- **图标别在本仓改**：`assets/xshell-256.png` / `xshell-512.png` 是 XShell 仓 `src/icon.rs` 的产物
+  （`cargo run --example gen_icon` 生成后拷过来），口径是「匣」家族的橙底 `>_`。要换图标去 XShell 仓改几何，
+  再造一份拷回来；`assets/icon.png` 是三个站点共用的小程标（与 `www/assets/icons/www-192.png` 同一个字节）。
 - **外壳与 www / plugins 是同一套，但三仓各存一份 `assets/site.css`（没有共享文件）**：容器宽度（1120）、
   `--radius` / `--shadow`、hero 间距、明暗主题（`xcx-theme` + `.theme-btn` + head 内联脚本）、页脚粘底、
   顶栏条目（应用 / 插件 / XShell + GitHub 图标，当前页 `aria-current`）、页脚版权与链接、窄屏（≤420px 折两行）
